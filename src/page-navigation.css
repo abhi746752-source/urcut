@@ -1,8 +1,8 @@
 .page-navigation { position: relative; z-index: 8; }
-.page-navigation-links { display: flex; align-items: center; gap: 2px; }
-.page-navigation-links a { min-height: 36px; display: inline-flex; align-items: center; padding: 0 11px; color: rgba(241,239,232,.72); font-size: 9px; font-weight: 650; white-space: nowrap; transition: color .18s, background .18s; }
-.page-navigation-links a:hover { color: #fff; }
-.page-navigation-links a.is-active { color: #d3c59a; }
+.page-navigation-links { display: flex; align-items: center; gap: 3px; padding: 5px; border: 1px solid rgba(241,239,232,.18); border-radius: 30px; background: rgba(23,24,23,.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.page-navigation-links a { min-height: 34px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 24px; color: rgba(241,239,232,.82); font-size: 9px; font-weight: 650; white-space: nowrap; transition: color .18s, background .18s; }
+.page-navigation-links a:hover { color: #171817; background: #f1efe8; }
+.page-navigation-links a.is-active { color: #171817; background: #c9bd97; }
 .page-navigation-toggle { display: none; }
 .page-navigation--light .page-navigation-links a { color: #63635e; }
 .page-navigation--light .page-navigation-links a:hover { color: #171716; }

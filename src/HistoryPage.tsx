@@ -59,7 +59,7 @@ function HistoryPage() {
           </div>
         ) : (
           <>
-            <div className="history-list-heading"><div><p className="history-eyebrow">{entries.length} {entries.length === 1 ? 'APPOINTMENT' : 'APPOINTMENTS'}</p><h2>Recent activity</h2></div><p>Demo history · saved in this browser</p></div>
+            <div className="history-list-heading"><div><p className="history-eyebrow">APPOINTMENTS</p><h2>Recent activity</h2></div><p>Saved in this browser</p></div>
             <div className="history-filters" aria-label="Filter appointments">
               {(['all', 'upcoming', 'needs-update', 'done', 'missed'] as const).map((status) => (
                 <button type="button" className={filter === status ? 'active' : ''} aria-pressed={filter === status} key={status} onClick={() => setFilter(status)}>
@@ -75,7 +75,7 @@ function HistoryPage() {
                   <div className="history-entry-date"><CalendarDays size={15} /><span>{entry.dateLabel}<small><Clock3 size={11} /> {entry.time}</small></span></div>
                   <div className="history-entry-service"><span>SERVICE</span><strong>{entry.serviceName}</strong></div>
                   <div className="history-entry-barber"><span>BARBER</span><strong>{entry.barberName}</strong></div>
-                  <div className="history-entry-payment"><span>PAYMENT · DEMO</span><strong>${entry.price}</strong><small>{entry.paymentNote}</small></div>
+                  <div className="history-entry-payment"><span>PAYMENT</span><strong>${entry.price}</strong><small>{entry.paymentNote}</small></div>
                   <div className={`history-entry-status status-${status}`}><span>{status === 'needs-update' ? 'NEEDS VISIT UPDATE' : status.replace('-', ' ').toUpperCase()}</span>
                     {status === 'needs-update' && <div><button type="button" onClick={() => updateStatus(entry, 'done')}>Mark done</button><button type="button" onClick={() => updateStatus(entry, 'missed')}>Mark missed</button></div>}
                   </div>
@@ -88,7 +88,7 @@ function HistoryPage() {
         )}
       </section>
 
-      <footer className="history-footer"><Link className="history-brand" to="/" aria-label="urcut home"><img src={logo} alt="" /><span>urcut<small>BARBER STUDIO</small></span></Link><span>NO PAYMENT IS PROCESSED · DEMO HISTORY ONLY</span><Link to="/#book">BOOK A CHAIR <ArrowUpRight size={13} /></Link></footer>
+      <footer className="history-footer"><Link className="history-brand" to="/" aria-label="urcut home"><img src={logo} alt="" /><span>urcut<small>BARBER STUDIO</small></span></Link><span>NO PAYMENT IS PROCESSED</span><Link to="/#book">BOOK A CHAIR <ArrowUpRight size={13} /></Link></footer>
     </main>
   )
 }

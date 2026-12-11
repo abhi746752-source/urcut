@@ -9,14 +9,14 @@ import './barbers.css'
 const logo = new URL('../images/urcut-logo.webp', import.meta.url).href
 const shop = new URL('../images/shop-interior.webp', import.meta.url).href
 
-function BarberOption({ barber, index, selected, onSelect }: { barber: Barber; index: number; selected: boolean; onSelect: () => void }) {
+function BarberOption({ barber, selected, onSelect }: { barber: Barber; selected: boolean; onSelect: () => void }) {
   return (
     <button className={`barber-option-card ${selected ? 'is-selected' : ''}`} type="button" data-barber-id={barber.id} aria-pressed={selected} onClick={onSelect}>
       <div className="barber-option-image">
         <img src={barber.image} alt={`${barber.name}, ${barber.title}`} loading="eager" decoding="async" />
       </div>
       <div className="barber-option-copy">
-        <span>{String(index + 1).padStart(2, '0')} / 07 · {barber.specialty}</span>
+        <span>{barber.specialty}</span>
         <strong>{barber.name}</strong>
       </div>
     </button>
@@ -52,27 +52,26 @@ function BarbersPage() {
       </header>
 
       <section className="barbers-intro" style={{ backgroundImage: `linear-gradient(90deg, rgba(16,17,16,.91), rgba(16,17,16,.68) 52%, rgba(16,17,16,.36)), url(${shop})` }}>
-        <p className="eyebrow"><span className="status-dot" /> THE PEOPLE BEHIND THE CUTS</p>
-        <div className="barbers-intro-main"><h1>Good hands.<br /><span>Good people.</span></h1><p>Seven barbers, seven points of view. Find the person who gets your style, then settle into the chair.</p></div>
-        <p className="barber-data-note">DEMO PROFILES · EXPERIENCE, RATINGS AND PRICES ARE SAMPLE VALUES</p>
-        <div className="barbers-intro-footer"><span>THE URCUT TEAM · SHOREDITCH</span><span>07 BARBERS <i>·</i> ONE GOOD SHOP</span></div>
+        <p className="eyebrow">THE PEOPLE BEHIND THE CUTS</p>
+        <div className="barbers-intro-main"><h1>Good hands.<br /><span>Good people.</span></h1><p>Different styles, one easygoing team. Find the person who gets your style, then settle into the chair.</p></div>
+        <div className="barbers-intro-footer"><span>THE URCUT TEAM SHOREDITCH</span><span>ONE GOOD SHOP</span></div>
       </section>
 
       <section className="barber-explorer" aria-label="Explore the urcut barbers">
         <div className="barber-explorer-heading"><div><p className="barber-data-note">MEET YOUR BARBER</p><h2>Find your person.</h2></div><div className="barber-rail-controls"><button type="button" aria-label="Scroll barbers left" onClick={() => scrollRail(-1)}><ArrowLeft size={17} /></button><button type="button" aria-label="Scroll barbers right" onClick={() => scrollRail(1)}><ArrowRight size={17} /></button></div></div>
         <div className="barber-rail" ref={railRef} aria-label="Choose a barber">
-          {barbers.map((barber, index) => <BarberOption barber={barber} index={index} selected={barber.id === selectedBarber.id} onSelect={() => setSelectedBarberId(barber.id)} key={barber.id} />)}
+          {barbers.map((barber) => <BarberOption barber={barber} selected={barber.id === selectedBarber.id} onSelect={() => setSelectedBarberId(barber.id)} key={barber.id} />)}
         </div>
-        <div className="barber-rail-note"><span>SCROLL OR SWIPE TO EXPLORE</span><span>{String(selectedIndex + 1).padStart(2, '0')} <i>/</i> 07</span></div>
+        <div className="barber-rail-note"><span>SCROLL OR SWIPE TO EXPLORE</span></div>
       </section>
 
       <section className="barber-detail" aria-live="polite" aria-label={`Details for ${selectedBarber.name}`}>
-        <figure className="barber-detail-image"><img src={selectedBarber.image} alt={`${selectedBarber.name}, ${selectedBarber.title}`} /><figcaption>{String(selectedIndex + 1).padStart(2, '0')} / 07 · {selectedBarber.specialty}</figcaption></figure>
+        <figure className="barber-detail-image"><img src={selectedBarber.image} alt={`${selectedBarber.name}, ${selectedBarber.title}`} /><figcaption>{selectedBarber.specialty}</figcaption></figure>
         <div className="barber-detail-copy">
-          <p className="barber-data-note">{selectedBarber.title.toUpperCase()} · SHOREDITCH</p>
+          <p className="barber-data-note">{selectedBarber.title.toUpperCase()} SHOREDITCH</p>
           <h2>{selectedBarber.name}</h2>
           <p className="barber-detail-introduction">{selectedBarber.introduction}</p>
-          <div className="barber-detail-facts"><span><strong>{selectedBarber.experience} years</strong><small>EXPERIENCE</small></span><span><strong><Star size={15} fill="currentColor" /> {selectedBarber.rating}</strong><small>DEMO RATING</small></span><span><strong>${selectedBarber.price}+</strong><small>CUTS FROM</small></span></div>
+          <div className="barber-detail-facts"><span><strong>{selectedBarber.experience} years</strong><small>EXPERIENCE</small></span><span><strong><Star size={15} fill="currentColor" /> {selectedBarber.rating}</strong><small>RATING</small></span><span><strong>${selectedBarber.price}+</strong><small>CUTS FROM</small></span></div>
           <Link className="barber-detail-book" to={`/?barber=${selectedBarber.id}#book`}>Book with {selectedBarber.name.split(' ')[0]} <ArrowUpRight size={15} /></Link>
         </div>
       </section>

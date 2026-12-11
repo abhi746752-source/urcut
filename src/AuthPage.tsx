@@ -48,16 +48,16 @@ function AuthPage() {
             <span>urcut<small>BARBER STUDIO</small></span>
           </Link>
           <div className="auth-visual-copy">
-            <p className="eyebrow"><span className="status-dot" /> A GOOD CUT STARTS HERE</p>
+            <p className="eyebrow">A GOOD CUT STARTS HERE</p>
             <h1>Your chair.<br /><span>Your time.</span></h1>
             <p>Thoughtful barbering, familiar faces, and a little time for yourself.</p>
           </div>
-          <div className="auth-visual-footer"><span>URCUT · SHOREDITCH</span><span>51°30' N — LONDON</span></div>
+          <div className="auth-visual-footer"><span>URCUT SHOREDITCH</span><span>51°30' N LONDON</span></div>
         </div>
       </section>
 
       <section className="auth-form-panel">
-        <div className="auth-topbar"><Link className="auth-back" to="/"><ArrowLeft size={15} /> Back to home</Link><PageNavigation active="account" tone="light" /></div>
+        <div className="auth-topbar"><Link className="auth-back" to="/"><ArrowLeft size={15} /> Back to home</Link><PageNavigation active="account" tone="dark" /></div>
         <div className="auth-form-wrap">
           <div className="auth-kicker"><UserRound size={15} /><span>YOUR URCUT ACCOUNT</span></div>
           <div className="auth-mode-switch" role="group" aria-label="Choose account action">
@@ -76,15 +76,15 @@ function AuthPage() {
             )}
             <label>Email address<input value={email} onChange={(event) => setEmail(event.target.value)} type="email" placeholder="you@example.com" autoComplete="email" required /></label>
             {message && <p className="auth-message" role="alert">{message}</p>}
-            <button className="auth-submit" type="submit">{mode === 'signup' ? 'Create demo account' : 'Continue with email'}<ArrowRight size={16} /></button>
+            <button className="auth-submit" type="submit">{mode === 'signup' ? 'Create account' : 'Continue with email'}<ArrowRight size={16} /></button>
           </form>
 
-          <div className="auth-demo-note"><Check size={14} /><p>Demo account only. Your profile stays in this browser; no password, email, or payment is sent to a server.</p></div>
+          <div className="auth-demo-note"><Check size={14} /><p>Your profile stays private in this browser.</p></div>
           <p className="auth-mode-prompt">{mode === 'signup' ? 'Already a customer?' : 'New around here?'}{' '}
             <button type="button" onClick={() => { setMode(mode === 'signup' ? 'login' : 'signup'); setMessage('') }}>{mode === 'signup' ? 'Log in' : 'Create an account'} <ArrowUpRight size={13} /></button>
           </p>
         </div>
-        <p className="auth-legal">© 2026 URCUT BARBERSHOP <span>·</span> GOOD HAIR, NO GUESSWORK</p>
+        <p className="auth-legal">© 2026 URCUT BARBERSHOP GOOD HAIR, NO GUESSWORK</p>
       </section>
     </main>
   )
